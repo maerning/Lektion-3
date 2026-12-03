@@ -71,7 +71,27 @@ input.ans.bad{border-color:var(--bad);color:var(--bad);background:#fdeceb}
 .ende .big{font-size:60px;letter-spacing:6px;color:var(--gold2);text-shadow:0 3px 0 #9c7410}
 .ende p{font-size:22px}
 footer{color:#fff;text-align:center;margin-top:16px;font-size:15px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
-@media (max-width:640px){.task{flex-direction:column}.task img{height:120px}.bubble::before{display:none}.choices{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+ main{padding:10px 10px 30px}
+ h1{font-size:34px;-webkit-text-stroke:1.5px var(--rot);text-shadow:0 3px 0 var(--rot)}
+ .sub{font-size:15px;margin-bottom:8px}
+ .kbtn{width:40px;height:40px;font-size:18px}
+ .panel{padding:12px 12px;border-width:4px;border-radius:18px}
+ .rang img{height:80px} .rang b{font-size:21px}
+ .unit{padding:10px} .unit b{font-size:19px} .unit span{font-size:14px} .unit .nr{width:42px;height:42px;font-size:18px}
+ body.training h1,body.training .sub,body.training footer{display:none}
+ .thead{flex-wrap:wrap;gap:6px} .thead b{font-size:19px} .prog{order:3;flex-basis:100%}
+ .task{flex-direction:row;align-items:flex-start;min-height:0;gap:8px}
+ .task img{height:70px}
+ .bubble{padding:10px 12px;border-radius:16px} .bubble::before{display:none}
+ .q1{font-size:16px} .q2{font-size:23px;margin:2px 0 8px}
+ .inrow{font-size:26px;gap:4px} input.ans{font-size:26px;width:100%;flex:1;min-width:0} input.ans.kurz{width:auto;max-width:5em}
+ .btn{font-size:18px;padding:8px 14px}
+ .fb{font-size:17px;min-height:48px}
+ .choices{grid-template-columns:repeat(3,1fr);gap:6px} .choices button{font-size:17px;padding:10px 2px}
+ .merk{font-size:14px;overflow-x:auto} .merk td,.merk th{padding:2px 5px}
+ .ende .big{font-size:44px}
+}
 </style>
 </head>
 <body>
@@ -108,7 +128,7 @@ footer{color:#fff;text-align:center;margin-top:16px;font-size:15px;text-shadow:0
     <p id="eTxt"></p>
     <div class="row" style="justify-content:center"><button class="btn" id="nochmal">↻ Nochmal</button><button class="btn grau" id="zumMenu">Zum Bootcamp</button></div>
   </section>
-  <footer>Tipp: Schreib jede Form erst ganz fertig – dann prüfen lassen. Bei einem Fehler tippst du die richtige Form ab.</footer>
+  <footer>Tipp: Dreh dein Handy ruhig hochkant. Schreib jede Form erst ganz fertig – dann prüfen lassen. Bei einem Fehler tippst du die richtige Form ab.</footer>
 </main>
 <script>
 (function(){
@@ -156,16 +176,26 @@ function tDetektor(){const useEsse=Math.random()<.3; const p=Math.random()*6|0;
   if(useEsse) return {type:'choice',q1:'Welche Person ist das?',q2:`<span class="lat">${ESSE[p]}</span>`,ans:p,full:ESSE[p],info:`${ESSE[p]} = ${ESSE_DE[p]}`};
   const v=pick(V),[st,e]=vTeile(v,p);
   return {type:'choice',q1:'Welche Person ist das?',q2:`<span class="lat">${st+e}</span>`,ans:p,full:st+e,stemHl:hl(st,e),info:`Endung -${e} → ${PER[p]}`};}
-function tMix(){const r=Math.random(); if(r<.4){const t=tVerbEnd(); t.type='full'; t.q1='Schreibe die ganze Form:'; return t;} if(r<.6) return tEsse(); const t=tNoun(); t.type='full'; t.q1=t.q1.replace('Hänge die richtige Endung an:','Schreibe die ganze Form:'); return t;}
+function tImp(){const v=pick(V); const pl=Math.random()<.5; const st=v[1];
+  return {type:'full',q1:'Bilde den Befehl (Imperativ):',q2:`<span class="lat">${v[0]}</span> (${v[3]}) → an ${pl?'<b>mehrere</b>':'<b>eine</b> Person'}`,stem:st,ans:pl?'te':'',full:pl?st+'te':st,
+   info:pl?'Imperativ Plural: Stamm + -te':'Imperativ Singular: nur der Stamm'};}
+function tVok(){const n=pick(N); const pl=Math.random()<.35; let f,info;
+  if(pl){f=nTeile(n,2).join(''); info='Vokativ Plural = Nominativ Plural';}
+  else if(n[2]==='o'){f=n[1]+'e'; info='o-Deklination: -us wird im Vokativ zu -e';}
+  else {f=n[0]; info=n[2]==='a'?'a-Deklination: Vokativ = Nominativ':'3. Deklination: Vokativ = Nominativ';}
+  return {type:'full',q1:'Sprich die Person direkt an (Vokativ):',q2:`<span class="lat">${n[0]}</span> (${n[4]}) → ${pl?'Plural':'Singular'}`,stem:'',ans:f,full:f,info:info};}
+function tBefehl(){return Math.random()<.55?tImp():tVok();}
+function tMix(){const r=Math.random(); if(r<.15) return tBefehl(); if(r<.45){const t=tVerbEnd(); t.type='full'; t.q1='Schreibe die ganze Form:'; return t;} if(r<.6) return tEsse(); const t=tNoun(); t.type='full'; t.q1=t.q1.replace('Hänge die richtige Endung an:','Schreibe die ganze Form:'); return t;}
 
 const UNITS=[
  {id:'verb',nr:'I',name:'Endungs-Drill',sub:'ich, du, er/sie/es, wir, ihr, sie',img:'img/wache.png',gen:tVerbEnd,n:12,help:'verb'},
  {id:'esse',nr:'II',name:'esse-Parcours',sub:'sum, es, est … auswendig!',img:'img/davus.png',gen:tEsse,n:10,help:'esse'},
  {id:'kasus',nr:'III',name:'Kasus-Kaserne',sub:'Nominativ und Akkusativ, Sg. und Pl.',img:'img/afra.png',gen:tNoun,n:12,help:'nomen'},
  {id:'detektor',nr:'IV',name:'Formen-Radar',sub:'Erkenne die Person an der Endung',img:'img/pseudolus.png',gen:tDetektor,n:12,help:'verb'},
- {id:'pruefung',nr:'V',name:'Abschlussprüfung',sub:'Alles gemischt – 2 Minuten auf Zeit!',img:'img/pomponius.png',gen:tMix,n:999,help:'alles',zeit:120}
+ {id:'befehl',nr:'V',name:'Befehls-Kaserne',sub:'Imperativ und Vokativ: Serve, veni!',img:'img/pomponius.png',gen:tBefehl,n:12,help:'befehl'},
+ {id:'pruefung',nr:'VI',name:'Abschlussprüfung',sub:'Alles gemischt – 2 Minuten auf Zeit!',img:'img/wache.png',gen:tMix,n:999,help:'alles',zeit:120}
 ];
-const RANGS=[[0,'Rekrut'],[4,'Legionär'],[8,'Signifer (Feldzeichenträger)'],[11,'Optio'],[14,'Centurio']];
+const RANGS=[[0,'Rekrut'],[4,'Legionär'],[8,'Signifer (Feldzeichenträger)'],[12,'Optio'],[16,'Centurio']];
 
 /* ---------- Speicher (nur dieses Gerät) ---------- */
 let SAVE={};
@@ -186,15 +216,15 @@ function menu(){
   const st=totalStars(); let r=RANGS[0],nx=null;
   RANGS.forEach((x,i)=>{if(st>=x[0]){r=x;nx=RANGS[i+1]||null;}});
   $('rangName').textContent=r[1];
-  $('rangBar').style.width=Math.round(st/15*100)+'%';
-  $('rangTxt').textContent=`${st} von 15 Sternen`+(nx?` · Noch ${nx[0]-st} bis zum Rang „${nx[1]}“`:' · Höchster Rang erreicht – Ave, Centurio!');
+  $('rangBar').style.width=Math.round(st/18*100)+'%';
+  $('rangTxt').textContent=`${st} von 18 Sternen`+(nx?` · Noch ${nx[0]-st} bis zum Rang „${nx[1]}“`:' · Höchster Rang erreicht – Ave, Centurio!');
   $('units').innerHTML='';
   UNITS.forEach(u=>{const b=document.createElement('button');b.className='unit';
     const s=SAVE[u.id]||0;
     b.innerHTML=`<div class="nr">${u.nr}</div><div><b>${u.name}</b><span>${u.sub}</span><div class="st">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div></div>`;
     b.onclick=()=>start(u); $('units').appendChild(b);});
 }
-function show(id){['menu','train','ende'].forEach(x=>$(x).classList.toggle('hidden',x!==id));scrollTo(0,0);}
+function show(id){['menu','train','ende'].forEach(x=>$(x).classList.toggle('hidden',x!==id));document.body.classList.toggle('training',id==='train');scrollTo(0,0);}
 
 /* ---------- Hilfe-Kasten ---------- */
 function helpHtml(h){
@@ -204,7 +234,9 @@ function helpHtml(h){
    <tr><td>o-Dekl.</td>${[0,1,2,3].map(k=>`<td>domin<span class="e">${NEND.o[k]}</span></td>`).join('')}</tr>
    <tr><td>a-Dekl.</td>${[0,1,2,3].map(k=>`<td>domin<span class="e">${NEND.a[k]}</span></td>`).join('')}</tr>
    <tr><td>3. Dekl.</td>${[0,1,2,3].map(k=>`<td>senator<span class="e">${NEND['3'][k]}</span></td>`).join('')}</tr></table>`;
-  return h==='verb'?verb:h==='esse'?esse:h==='nomen'?nomen:verb+'<div style="margin-top:6px">'+esse+'</div><div style="margin-top:6px">'+nomen+'</div>';
+  const befehl=`<b>Imperativ</b> (Befehl): an eine Person = Stamm: voca! · mone! · audi! – an mehrere = Stamm + <span class="e">te</span>: voca<span class="e">te</span>! · mone<span class="e">te</span>! · audi<span class="e">te</span>!<div style="margin-top:6px"><b>Vokativ</b> (Anrede): domin<span class="e">us</span> → domin<span class="e">e</span>! · Sonst wie der Nominativ: domina! · senator! · Plural: domini! · dominae! · senatores!</div>`;
+  if(h==='befehl') return befehl;
+  return h==='verb'?verb:h==='esse'?esse:h==='nomen'?nomen:verb+'<div style="margin-top:6px">'+esse+'</div><div style="margin-top:6px">'+nomen+'</div><div style="margin-top:6px">'+befehl+'</div>';
 }
 
 /* ---------- Training ---------- */
@@ -232,7 +264,7 @@ function next(){
   } else {
     const kurz=cur.type==='end';
     $('qIn').innerHTML=`<div class="inrow">${kurz?`<span class="stem">${cur.stem}</span>`:''}<input class="ans${kurz?' kurz':''}" id="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Antwort"><button class="btn" id="ok">✔</button></div>`;
-    const inp=$('ans'); inp.focus();
+    const inp=$('ans'); inp.focus({preventScroll:true}); inp.addEventListener('focus',()=>setTimeout(()=>inp.scrollIntoView({block:'center',behavior:'smooth'}),300));
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}};
     $('ok').onclick=check;
   }
