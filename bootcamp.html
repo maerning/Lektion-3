@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Endungs-Bootcamp – Lektion 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rot:#7d0f1c;--gold:#ffd23f;--gold2:#d4a017;--ink:#3b2a1a;--paper:#fffaf0;--ok:#2e8b3a;--bad:#c0392b;--or:#e8730c;--blau:#1f4e8c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Fredoka","Arial Rounded MT Bold","Trebuchet MS",sans-serif;color:var(--ink)}
+body{background:#2a1d3d url(img/stall.jpg) center/cover fixed}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(20,10,40,.45),rgba(20,10,40,.7));z-index:0}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kbtn{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,.35);color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:inherit;padding:0}
+h1{margin:4px 0 0;text-align:center;font-size:clamp(34px,6vw,64px);color:var(--gold);-webkit-text-stroke:2.5px var(--rot);paint-order:stroke fill;text-shadow:0 5px 0 var(--rot),0 10px 22px rgba(0,0,0,.4);letter-spacing:1px}
+.sub{text-align:center;color:#fff;font-size:clamp(17px,2.3vw,23px);margin:4px 0 14px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.panel{background:var(--paper);border:6px solid var(--gold2);border-radius:24px;box-shadow:0 8px 0 #9c7410,0 14px 26px rgba(0,0,0,.35);padding:16px 20px}
+.rang{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.rang img{height:110px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.rang .sp{flex:1}
+.rang b{font-size:26px;color:var(--rot)}
+.bar{height:16px;background:#eadfc8;border-radius:10px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--or));width:0;transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.unit{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:4px solid var(--gold2);border-radius:18px;padding:12px 14px;cursor:pointer;font-family:inherit;color:inherit;box-shadow:0 5px 0 #b38a1a;transition:transform .12s}
+.unit:hover{transform:translateY(-3px)} .unit:active{transform:translateY(2px)}
+.unit .nr{flex:none;width:52px;height:52px;border-radius:50%;background:var(--rot);color:var(--gold);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px}
+.unit b{display:block;font-size:22px;color:var(--rot);line-height:1.1}
+.unit span{display:block;font-size:16px;color:#6b4f2a;margin-top:2px}
+.unit .st{font-size:22px;letter-spacing:2px;color:var(--gold2);margin-top:4px}
+.hidden{display:none!important}
+/* Training */
+.thead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.thead b{font-size:24px;color:var(--rot);flex:1}
+.prog{flex:2}
+.cnt{font-size:18px;color:#6b4f2a;white-space:nowrap}
+.task{display:flex;gap:16px;align-items:center;min-height:200px}
+.task img{height:170px;flex:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+.bubble{flex:1;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 18px;position:relative}
+.bubble::before{content:"";position:absolute;left:-16px;top:40px;border:8px solid transparent;border-right:12px solid var(--ink)}
+.q1{font-size:20px;color:#6b4f2a}
+.q2{font-size:clamp(26px,4vw,38px);font-weight:700;margin:4px 0 10px}
+.q2 .lat{color:var(--blau)}
+.inrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:clamp(28px,4.5vw,42px);font-weight:700}
+.stem{color:var(--blau)}
+input.ans{font-family:inherit;font-size:clamp(28px,4.5vw,42px);font-weight:700;color:var(--or);width:7.5em;max-width:100%;padding:4px 10px;border:3px solid var(--or);border-radius:12px;background:#fff8ec;outline:none}
+input.ans.kurz{width:4.2em}
+input.ans.ok{border-color:var(--ok);color:var(--ok);background:#eaf7ec}
+input.ans.bad{border-color:var(--bad);color:var(--bad);background:#fdeceb}
+.btn{font-family:inherit;font-size:22px;font-weight:700;padding:10px 22px;border-radius:14px;border:3px solid var(--rot);background:var(--gold);color:var(--rot);cursor:pointer;box-shadow:0 4px 0 var(--rot)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--rot)}
+.btn.grau{background:#eee;border-color:#888;color:#555;box-shadow:0 4px 0 #888}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.choices button{font-family:inherit;font-size:21px;font-weight:700;padding:12px 6px;border-radius:14px;border:3px solid var(--blau);background:#eef4fb;color:var(--blau);cursor:pointer}
+.choices button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.choices button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{min-height:64px;font-size:21px;margin-top:10px;line-height:1.35}
+.fb .e{color:var(--or);font-weight:700}
+.fb .good{color:var(--ok);font-weight:700}
+.fb .no{color:var(--bad);font-weight:700}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.merk{background:#eef4fb;border:2px solid var(--blau);border-radius:14px;padding:8px 12px;font-size:18px;margin-top:12px}
+.merk table{border-collapse:collapse;margin-top:4px}
+.merk td,.merk th{border:1.5px solid var(--blau);padding:3px 9px;text-align:center}
+.merk th{background:var(--blau);color:#fff;font-weight:500}
+.merk .e{color:var(--or);font-weight:700}
+.timer{font-size:28px;font-weight:700;color:var(--rot)}
+.ende{text-align:center}
+.ende .big{font-size:60px;letter-spacing:6px;color:var(--gold2);text-shadow:0 3px 0 #9c7410}
+.ende p{font-size:22px}
+footer{color:#fff;text-align:center;margin-top:16px;font-size:15px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+@media (max-width:640px){.task{flex-direction:column}.task img{height:120px}.bubble::before{display:none}.choices{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a class="kbtn" href="index.html" title="Zurück zur Spielewelt">🏠</a><button class="kbtn" id="mute" title="Ton an/aus">🔊</button></div>
+  <h1>ENDUNGS-BOOTCAMP</h1>
+  <div class="sub">Lektion 3 · Verben, esse, Nominativ und Akkusativ – trainiere wie ein römischer Legionär!</div>
+
+  <!-- Menü -->
+  <section id="menu" class="panel">
+    <div class="rang"><img src="img/wache.png" alt="Ausbilder"><div class="sp">
+      <div style="font-size:18px;color:#6b4f2a">Dein Rang im Bootcamp:</div><b id="rangName">Rekrut</b>
+      <div class="bar"><i id="rangBar"></i></div><div id="rangTxt" style="font-size:16px;color:#6b4f2a;margin-top:4px"></div>
+    </div></div>
+    <div class="grid" id="units"></div>
+  </section>
+
+  <!-- Training -->
+  <section id="train" class="panel hidden">
+    <div class="thead"><b id="tName"></b><div class="prog bar"><i id="tBar"></i></div><span class="cnt" id="tCnt"></span><span class="timer hidden" id="tTimer"></span></div>
+    <div class="task"><img id="tImg" src="img/wache.png" alt=""><div class="bubble">
+      <div class="q1" id="q1"></div><div class="q2" id="q2"></div>
+      <div id="qIn"></div>
+      <div class="fb" id="fb"></div>
+    </div></div>
+    <div class="row"><button class="btn grau" id="abbr">✕ Abbrechen</button><button class="btn grau" id="hilfeBtn">💡 Endungen zeigen</button></div>
+    <div class="merk hidden" id="hilfe"></div>
+  </section>
+
+  <!-- Ende -->
+  <section id="ende" class="panel ende hidden">
+    <img src="img/wache.png" alt="" style="height:140px">
+    <div class="big" id="eStars"></div>
+    <p id="eTxt"></p>
+    <div class="row" style="justify-content:center"><button class="btn" id="nochmal">↻ Nochmal</button><button class="btn grau" id="zumMenu">Zum Bootcamp</button></div>
+  </section>
+  <footer>Tipp: Schreib jede Form erst ganz fertig – dann prüfen lassen. Bei einem Fehler tippst du die richtige Form ab.</footer>
+</main>
+<script>
+(function(){
+/* ---------- Daten: nur Lernwörter aus Lektion 1–3 ---------- */
+const PER=['ich','du','er/sie/es','wir','ihr','sie'];
+const PERK=['1. P. Sg.','2. P. Sg.','3. P. Sg.','1. P. Pl.','2. P. Pl.','3. P. Pl.'];
+const END=['o','s','t','mus','tis','nt'];
+const V=[['vocare','voca','a','rufen'],['laudare','lauda','a','loben'],['exspectare','exspecta','a','warten'],['laborare','labora','a','arbeiten'],
+['clamare','clama','a','schreien'],['properare','propera','a','eilen'],['narrare','narra','a','erzählen'],['cogitare','cogita','a','denken'],
+['salutare','saluta','a','grüßen'],['servare','serva','a','retten'],['rogare','roga','a','fragen'],['stare','sta','a','stehen'],
+['intrare','intra','a','betreten'],['parare','para','a','vorbereiten'],['spectare','specta','a','betrachten'],
+['monere','mone','e','ermahnen'],['tacere','tace','e','schweigen'],['videre','vide','e','sehen'],['ridere','ride','e','lachen'],
+['sedere','sede','e','sitzen'],['parere','pare','e','gehorchen'],['gaudere','gaude','e','sich freuen'],
+['audire','audi','i','hören'],['venire','veni','i','kommen'],['scire','sci','i','wissen'],['reperire','reperi','i','finden']];
+const ESSE=['sum','es','est','sumus','estis','sunt'];
+const ESSE_DE=['ich bin','du bist','er/sie/es ist','wir sind','ihr seid','sie sind'];
+// [Nominativ, Stamm, Deklination, Genus, deutsch]
+const N=[['amicus','amic','o','m','Freund'],['amica','amic','a','f','Freundin'],['dominus','domin','o','m','Herr'],['domina','domin','a','f','Herrin'],
+['servus','serv','o','m','Sklave'],['serva','serv','a','f','Sklavin'],['equus','equ','o','m','Pferd'],['senator','senator','3','m','Senator'],
+['mercator','mercator','3','m','Händler'],['taberna','tabern','a','f','Gasthaus, Laden'],['victoria','victori','a','f','Sieg']];
+const NEND={o:['us','um','i','os'],a:['a','am','ae','as'],'3':['','em','es','es']};
+const KAS=['Nom. Sg.','Akk. Sg.','Nom. Pl.','Akk. Pl.'];
+function vTeile(v,p){const [,st,k]=v; if(k==='a'&&p===0) return [st.slice(0,-1),'o']; if(k==='i'&&p===5) return [st,'unt']; return [st,END[p]];}
+function nTeile(n,k){return [n[1],NEND[n[2]][k]];}
+const pick=a=>a[Math.random()*a.length|0];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'');
+const hl=(stamm,end)=>stamm+'<span class="e">'+end+'</span>';
+
+/* ---------- Aufgaben-Erzeuger ---------- */
+// type 'end': Stamm steht da, Endung tippen | 'full': ganze Form tippen | 'choice': Person wählen
+function tVerbEnd(){const v=pick(V),p=Math.random()*6|0,[st,e]=vTeile(v,p);
+  return {type:'end',q1:'Hänge die richtige Endung an:',q2:`<span class="lat">${v[0]}</span> → ${PER[p]}`,stem:st,ans:e,full:st+e,
+   info:`${PERK[p]} von ${v[0]}`+(v[2]==='i'&&p===5?' – das <b>u</b> ist ein Sprechvokal.':'')+(v[2]==='a'&&p===0?' – bei der a-Konjugation verschwindet das a: voc-o.':'')};}
+function tEsse(){const p=Math.random()*6|0; const de=Math.random()<.5;
+  return {type:'full',q1:de?'Wie heißt das auf Latein?':'Bilde die Form von esse:',q2:de?ESSE_DE[p]:`<span class="lat">esse</span> → ${PER[p]}`,ans:ESSE[p],full:ESSE[p],stem:'',info:`${PERK[p]} von esse: ${ESSE.join(' – ')}`};}
+function tNoun(){const n=pick(N); let k=Math.random()*4|0; if(n[2]==='3'&&k===0) k=1+(Math.random()*3|0);
+  const [st,e]=nTeile(n,k); const base=Math.random()<.5;
+  if(base) return {type:'end',q1:'Hänge die richtige Endung an:',q2:`<span class="lat">${n[0]}</span> (${n[3]}) → ${KAS[k]}`,stem:st,ans:e,full:st+e,info:`${n[0]}: ${n[2]==='3'?'3.':n[2]+'-'}Deklination`};
+  // von einer anderen Form ausgehen
+  let k0; do{k0=Math.random()*4|0;}while(k0===k||nTeile(n,k0).join('')===st+e);
+  const f0=nTeile(n,k0).join('');
+  return {type:'end',q1:`Verwandle <span style="color:var(--blau);font-weight:700">${f0}</span> (${KAS[k0]}):`,q2:`→ ${KAS[k]}`,stem:st,ans:e,full:st+e,info:`${n[0]}: ${KAS.map((K,i)=>K+' '+nTeile(n,i).join('')).join(' · ')}`};}
+function tDetektor(){const useEsse=Math.random()<.3; const p=Math.random()*6|0;
+  if(useEsse) return {type:'choice',q1:'Welche Person ist das?',q2:`<span class="lat">${ESSE[p]}</span>`,ans:p,full:ESSE[p],info:`${ESSE[p]} = ${ESSE_DE[p]}`};
+  const v=pick(V),[st,e]=vTeile(v,p);
+  return {type:'choice',q1:'Welche Person ist das?',q2:`<span class="lat">${st+e}</span>`,ans:p,full:st+e,stemHl:hl(st,e),info:`Endung -${e} → ${PER[p]}`};}
+function tMix(){const r=Math.random(); if(r<.4){const t=tVerbEnd(); t.type='full'; t.q1='Schreibe die ganze Form:'; return t;} if(r<.6) return tEsse(); const t=tNoun(); t.type='full'; t.q1=t.q1.replace('Hänge die richtige Endung an:','Schreibe die ganze Form:'); return t;}
+
+const UNITS=[
+ {id:'verb',nr:'I',name:'Endungs-Drill',sub:'ich, du, er/sie/es, wir, ihr, sie',img:'img/wache.png',gen:tVerbEnd,n:12,help:'verb'},
+ {id:'esse',nr:'II',name:'esse-Parcours',sub:'sum, es, est … auswendig!',img:'img/davus.png',gen:tEsse,n:10,help:'esse'},
+ {id:'kasus',nr:'III',name:'Kasus-Kaserne',sub:'Nominativ und Akkusativ, Sg. und Pl.',img:'img/afra.png',gen:tNoun,n:12,help:'nomen'},
+ {id:'detektor',nr:'IV',name:'Formen-Radar',sub:'Erkenne die Person an der Endung',img:'img/pseudolus.png',gen:tDetektor,n:12,help:'verb'},
+ {id:'pruefung',nr:'V',name:'Abschlussprüfung',sub:'Alles gemischt – 2 Minuten auf Zeit!',img:'img/pomponius.png',gen:tMix,n:999,help:'alles',zeit:120}
+];
+const RANGS=[[0,'Rekrut'],[4,'Legionär'],[8,'Signifer (Feldzeichenträger)'],[11,'Optio'],[14,'Centurio']];
+
+/* ---------- Speicher (nur dieses Gerät) ---------- */
+let SAVE={};
+try{SAVE=JSON.parse(localStorage.getItem('bootcampL3')||'{}')||{};}catch(e){SAVE={};}
+function store(){try{localStorage.setItem('bootcampL3',JSON.stringify(SAVE));}catch(e){}}
+
+/* ---------- Ton ---------- */
+let AC=null,muted=false;
+function beep(f,d,t){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}}
+const sOk=()=>{beep(660,.12);setTimeout(()=>beep(990,.18),110);}, sBad=()=>beep(180,.3,'sawtooth');
+document.getElementById('mute').onclick=e=>{muted=!muted;e.currentTarget.textContent=muted?'🔇':'🔊';};
+
+/* ---------- Menü ---------- */
+const $=id=>document.getElementById(id);
+function totalStars(){return UNITS.reduce((a,u)=>a+(SAVE[u.id]||0),0);}
+function menu(){
+  show('menu');
+  const st=totalStars(); let r=RANGS[0],nx=null;
+  RANGS.forEach((x,i)=>{if(st>=x[0]){r=x;nx=RANGS[i+1]||null;}});
+  $('rangName').textContent=r[1];
+  $('rangBar').style.width=Math.round(st/15*100)+'%';
+  $('rangTxt').textContent=`${st} von 15 Sternen`+(nx?` · Noch ${nx[0]-st} bis zum Rang „${nx[1]}“`:' · Höchster Rang erreicht – Ave, Centurio!');
+  $('units').innerHTML='';
+  UNITS.forEach(u=>{const b=document.createElement('button');b.className='unit';
+    const s=SAVE[u.id]||0;
+    b.innerHTML=`<div class="nr">${u.nr}</div><div><b>${u.name}</b><span>${u.sub}</span><div class="st">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div></div>`;
+    b.onclick=()=>start(u); $('units').appendChild(b);});
+}
+function show(id){['menu','train','ende'].forEach(x=>$(x).classList.toggle('hidden',x!==id));scrollTo(0,0);}
+
+/* ---------- Hilfe-Kasten ---------- */
+function helpHtml(h){
+  const verb=`<b>Personalendungen</b><table><tr>${PER.map(p=>`<th>${p}</th>`).join('')}</tr><tr>${END.map(e=>`<td>-<span class="e">${e}</span></td>`).join('')}</tr></table><div style="font-size:15px;margin-top:4px">a-Konjugation, ich: voc<span class="e">o</span> · i-Konjugation, sie: audi-u-<span class="e">nt</span> (u = Sprechvokal)</div>`;
+  const esse=`<b>esse</b>: sum · es · est · sumus · estis · sunt`;
+  const nomen=`<b>Nominativ und Akkusativ</b><table><tr><th></th>${KAS.map(k=>`<th>${k}</th>`).join('')}</tr>
+   <tr><td>o-Dekl.</td>${[0,1,2,3].map(k=>`<td>domin<span class="e">${NEND.o[k]}</span></td>`).join('')}</tr>
+   <tr><td>a-Dekl.</td>${[0,1,2,3].map(k=>`<td>domin<span class="e">${NEND.a[k]}</span></td>`).join('')}</tr>
+   <tr><td>3. Dekl.</td>${[0,1,2,3].map(k=>`<td>senator<span class="e">${NEND['3'][k]}</span></td>`).join('')}</tr></table>`;
+  return h==='verb'?verb:h==='esse'?esse:h==='nomen'?nomen:verb+'<div style="margin-top:6px">'+esse+'</div><div style="margin-top:6px">'+nomen+'</div>';
+}
+
+/* ---------- Training ---------- */
+let U,queue,done,first,errors,cur,phase,tLeft,tInt,helpUsed;
+function start(u){
+  U=u; done=0; first=0; errors=0; helpUsed=false; queue=[];
+  $('tName').textContent=u.name; $('tImg').src=u.img;
+  $('hilfe').classList.add('hidden'); $('hilfe').innerHTML=helpHtml(u.help);
+  $('tTimer').classList.toggle('hidden',!u.zeit); $('tCnt').classList.toggle('hidden',!!u.zeit);
+  clearInterval(tInt);
+  if(u.zeit){tLeft=u.zeit; $('tTimer').textContent='⏱ '+fmt(tLeft); tInt=setInterval(()=>{tLeft--; $('tTimer').textContent='⏱ '+fmt(tLeft); $('tBar').style.width=Math.round((1-tLeft/u.zeit)*100)+'%'; if(tLeft<=0){clearInterval(tInt); finish();}},1000);}
+  show('train'); next();
+}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+let last='';
+function next(){
+  if(!U.zeit&&done>=U.n){finish();return;}
+  if(queue.length&&Math.random()<.5) cur=queue.shift(); else {let t,g=0; do{t=U.gen();g++;}while(t.full===last&&g<10); cur=t;}
+  last=cur.full; cur.tries=0; phase='ask';
+  if(!U.zeit){$('tCnt').textContent=`${done+1} / ${U.n}`; $('tBar').style.width=Math.round(done/U.n*100)+'%';}
+  $('q1').innerHTML=cur.q1; $('q2').innerHTML=cur.q2; $('fb').innerHTML='';
+  if(cur.type==='choice'){
+    $('qIn').innerHTML='<div class="choices">'+PER.map((p,i)=>`<button data-i="${i}">${p}</button>`).join('')+'</div>';
+    $('qIn').querySelectorAll('button').forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
+  } else {
+    const kurz=cur.type==='end';
+    $('qIn').innerHTML=`<div class="inrow">${kurz?`<span class="stem">${cur.stem}</span>`:''}<input class="ans${kurz?' kurz':''}" id="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Antwort"><button class="btn" id="ok">✔</button></div>`;
+    const inp=$('ans'); inp.focus();
+    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}};
+    $('ok').onclick=check;
+  }
+}
+function choose(i,b){
+  if(phase!=='ask')return;
+  if(i===cur.ans){b.classList.add('ok'); good();}
+  else{b.classList.add('bad'); cur.tries++; errors++; sBad();
+    $('fb').innerHTML=`<span class="no">Nicht ganz.</span> ${cur.stemHl||cur.full}: ${cur.info}. Tippe die richtige Person an!`;
+    if(cur.tries===1) queue.push(Object.assign({},cur));}
+}
+function check(){
+  const inp=$('ans'); if(!inp) return;
+  const val=norm(inp.value); if(!val){inp.focus();return;}
+  const want=cur.type==='end'?cur.ans:cur.full;
+  const val2=(cur.type==='end'&&val===cur.full)?want:val;
+  if(phase==='ask'){
+    if(val2===want){inp.classList.remove('bad');inp.classList.add('ok');good();}
+    else{cur.tries++; errors++; sBad(); inp.classList.add('bad');
+      $('fb').innerHTML=`<span class="no">Achtung!</span> Richtig ist: <b>${hl(cur.stem||'',cur.stem?cur.ans:cur.full)}</b> <span style="font-size:17px">(${cur.info})</span><br>Tippe ${cur.type==='end'?'die Endung':'die Form'} jetzt richtig ab.`;
+      if(cur.tries===1) queue.push(Object.assign({},cur));
+      phase='copy'; inp.value=''; inp.classList.remove('bad'); inp.focus();}
+  } else if(phase==='copy'){
+    if(val2===want){inp.classList.add('ok'); sOk(); $('fb').innerHTML='<span class="good">Gut abgeschrieben! Präg sie dir ein.</span>'; phase='wait'; setTimeout(()=>{done++;next();},1100);}
+    else{inp.classList.add('bad'); sBad(); setTimeout(()=>{inp.classList.remove('bad');inp.value='';inp.focus();},500);}
+  }
+}
+function good(){
+  sOk(); phase='wait';
+  if(cur.tries===0) first++;
+  const lob=pick(['Optime!','Bene!','Recte!','Euge!','Sehr gut!']);
+  $('fb').innerHTML=`<span class="good">${lob}</span> ${cur.type==='choice'?(cur.stemHl||cur.full)+' – '+cur.info:hl(cur.stem||'',cur.stem?cur.ans:cur.full)}`;
+  setTimeout(()=>{done++;next();},cur.tries?900:800);
+}
+function finish(){
+  clearInterval(tInt);
+  let s,txt;
+  if(U.zeit){ // Prüfung: richtige beim 1. Versuch in 2 Minuten
+    s=first>=18?3:first>=12?2:first>=6?1:0;
+    txt=`${first} Formen auf Anhieb richtig in 2 Minuten (Fehler: ${errors}). ${s<3?'Für 3 Sterne brauchst du 18 – schaffst du das?':'Hervorragend – du bist bereit!'}`;
+  } else {
+    const q=first/U.n;
+    s=q>=.9?3:q>=.7?2:q>=.4?1:0;
+    txt=`${first} von ${U.n} Aufgaben beim ersten Versuch richtig.${helpUsed?' (mit Endungs-Hilfe)':''} ${s<3?'Für 3 Sterne brauchst du mindestens 90 % ohne Fehler.':'Perfekt!'}`;
+  }
+  if(helpUsed&&s===3) s=2;
+  if(s>(SAVE[U.id]||0)){SAVE[U.id]=s;store();}
+  $('eStars').textContent='★'.repeat(s)+'☆'.repeat(3-s);
+  $('eTxt').textContent=txt;
+  show('ende'); if(s>=2){beep(523,.15);setTimeout(()=>beep(659,.15),150);setTimeout(()=>beep(784,.3),300);}
+}
+$('hilfeBtn').onclick=()=>{const h=$('hilfe');h.classList.toggle('hidden');if(!h.classList.contains('hidden'))helpUsed=true;const i=$('ans');if(i)i.focus();};
+$('abbr').onclick=()=>{clearInterval(tInt);menu();};
+$('nochmal').onclick=()=>start(U);
+$('zumMenu').onclick=menu;
+menu();
+})();
+</script>
+</body>
+</html>
